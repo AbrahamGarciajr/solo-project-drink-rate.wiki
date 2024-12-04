@@ -1,0 +1,1 @@
+![](file:///C:/Users/agarc/Downloads/Rating%20drinks%20(1).pdf)
