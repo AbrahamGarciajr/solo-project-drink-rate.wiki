@@ -1,60 +1,85 @@
-CREATE TABLE `beverage_post` (
-  `id` integer PRIMARY KEY,
-  `user_id` integer,
-  `drink_name` varchar(255),
-  `brand_id` integer,
-  `category_id` integer,
-  `img` varchar(255),
-  `oz` float,
-  `body` text,
-  `alc` float,
-  `rating` float,
-  `cal` integer,
-  `carbohydrates` float,
-  `sodium` integer,
-  `potassium` integer,
-  `desc` text,
-  `created_at` timestamp
-);
+## `users`
 
-CREATE TABLE `users` (
-  `id` integer PRIMARY KEY,
-  `username` varchar(255),
-  `email` varchar(255),
-  `password` varchar(255),
-  `created_at` timestamp
-);
+| column name    | data type | details                   |
+|----------------|-----------|---------------------------|
+| id             | integer   | not null, primary key     |
+| firstName      | string    |                           |
+| lastName       | string    |                           |
+| username       | string    | not null,                 |
+| email          | string    | not null, unique          |
+| hashedPassword | string    | not null                  |
+| createdAt      | datetime  | not null                  |
+| updatedAt      | datetime  | not null                  |
 
-CREATE TABLE `brand` (
-  `id` integer PRIMARY KEY,
-  `name` varchar(255),
-  `category_id` integer,
-  `created_at` timestamp
-);
 
-CREATE TABLE `category` (
-  `id` integer PRIMARY KEY,
-  `name` varchar(255),
-  `created_at` timestamp
-);
+## `bevarage_post`
 
-CREATE TABLE `reviews` (
-  `id` integer PRIMARY KEY,
-  `user_id` integer,
-  `beverage_post_id` integer,
-  `rating` integer,
-  `review` text,
-  `created_at` timestamp
-);
+| column name | data type | details               |
+|-------------|-----------|-----------------------|
+| id          | integer   | not null, primary key |
+| title       | integer   | not null              |
+| userId      | string    | not null, foreign key |
+| drinkName   | string    | not null              |
+| brandId     | integer   | not null, foreign key |
+| categoryId  | integer   | not null, foreign key |
+| img         | string    | not null              |
+| oz          | integer   | not null              |
+| alc         | integer   | not null              |
+| rating      | integer   | not null              |
+| cal         | integer   | not null              |
+| carbs       | integer   | not null              |
+| sodium      | integer   | not null              |
+| desc        | string    |                       |
+| createdAt   | datetime  | not null              |
+| updatedAt   | datetime  | not null              |
 
-ALTER TABLE `beverage_post` ADD FOREIGN KEY (`user_id`) REFERENCES `users` (`id`);
 
-ALTER TABLE `beverage_post` ADD FOREIGN KEY (`brand_id`) REFERENCES `brand` (`id`);
+* TABLE `beverage_post` FOREIGN KEY (`userId`) REFERENCES `users` (`id`);
 
-ALTER TABLE `beverage_post` ADD FOREIGN KEY (`category_id`) REFERENCES `category` (`id`);
+* TABLE `beverage_post` FOREIGN KEY (`brandId`) REFERENCES `brand` (`id`);
 
-ALTER TABLE `brand` ADD FOREIGN KEY (`category_id`) REFERENCES `category` (`id`);
+* TABLE `beverage_post` FOREIGN KEY (`categoryId`) REFERENCES `category` (`id`);
 
-ALTER TABLE `reviews` ADD FOREIGN KEY (`user_id`) REFERENCES `users` (`id`);
+## `brand`
 
-ALTER TABLE `reviews` ADD FOREIGN KEY (`beverage_post_id`) REFERENCES `beverage_post` (`id`);
+| column name   | data type | details               |
+|---------------|-----------|-----------------------|
+| id            | integer   | not null, primary key |
+| name          | string    | not null              |
+| categoryId    | integer   | not null, foreign key |
+| createdAt     | datetime  | not null              |
+| updatedAt     | datetime  | not null              |
+
+* TABLE `brand` FOREIGN KEY (`categoryId`) REFERENCES `category` (`id`);
+
+
+
+## `category`
+
+| column name   | data type | details               |
+|---------------|-----------|-----------------------|
+| id            | integer   | not null, primary key |
+| name          | string    | not null              |
+| createdAt     | datetime  | not null              |
+| updatedAt     | datetime  | not null              |
+
+
+
+## `review`
+
+| column name   | data type | details                        |
+|---------------|-----------|--------------------------------|
+| id            | integer   | not null, primary key          |
+| userId        | integer   | not null, foreign key          |
+| beveragePostId| integer   | not null, foreign key          |
+| rating        | integer   | not null                       |
+| review        | string    | not null                       |
+| createdAt     | datetime  | not null                       |
+| updatedAt     | datetime  | not null                       |
+
+
+* TABLE `reviews` FOREIGN KEY (`userId`) REFERENCES `users` (`id`);
+
+* TABLE `reviews` FOREIGN KEY (`beveragePostId`) REFERENCES `beverage_post` (`id`);
+
+
