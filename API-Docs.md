@@ -1,11 +1,7 @@
-## Users 
-### Sign Up
-### Login
-### Logout 
-### Demo
-
 ## Drinks
+
 ### get High rated drinks
+* The home page '/' should have 
 ### get drinks from category
 ### get drinks from a brand
 ### get specific drink 
@@ -14,6 +10,7 @@
 ### delete a posted drink 
 
 ## Reviews
+
 ### get the reviews and ratings
 ### post a review and rating for any specific drink
 ### edit your review and rating 
