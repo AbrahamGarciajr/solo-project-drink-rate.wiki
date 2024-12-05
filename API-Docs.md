@@ -308,7 +308,7 @@
       * Content-Type: application/json
     * Body:
 
-      ```json
+     ```json
        {
         "drink": {
           "id": 1,
@@ -334,7 +334,7 @@
             }]
         }
       }
-      ```
+     ```
 
   * there will be more data returning in the reviews but the data showing is what will be used 
 
@@ -346,7 +346,7 @@
     * Route path: /api/reviews
     * Body: 
 
-       ```json
+     ```json
            "review": 
               {
               "id": 1,
@@ -355,7 +355,7 @@
               "rating" : 4,
               "review" : "a sample review for this drink. from the new review"
             }
-      ```
+     ```
 
   * Successful Response
     * Status Code: 200
@@ -363,7 +363,7 @@
       * Content-Type: application/json
     * Body:
 
- ```json
+     ```json
        {
         "drink": {
           "id": 1,
@@ -389,7 +389,7 @@
             }]
         }
       }
-      ```
+     ```
 
   * after pressing submit on the review modal it will refresh the page showing the review and the updated overall rating 
 
@@ -402,14 +402,14 @@
     * Route path: /api/reviews
     * Body: 
 
-       ```json
+     ```json
            "review": 
               {
               "id": 1,
               "rating" : 4,
               "review" : "a sample review for this drink. from the updated review"
             }
-      ```
+     ```
 
   * Successful Response
     * Status Code: 200
@@ -417,7 +417,7 @@
       * Content-Type: application/json
     * Body:
 
- ```json
+     ```json
        {
         "drink": {
           "id": 1,
@@ -443,7 +443,7 @@
             }]
         }
       }
-      ```
+     ```
 
   * after pressing submit on the update review modal it will refresh the page showing the review and the updated overall rating 
 
@@ -462,7 +462,7 @@
       * Content-Type: application/json
     * Body:
 
- ```json
+      ```json
        {"message": "Review deleted"}
       ```
 
