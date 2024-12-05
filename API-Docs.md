@@ -18,7 +18,8 @@
 
       ```json
       {
-        "drinks": [{
+        "drinks": [
+          "drinkId": {
           "id": 1,
           "drink_name": "modelo",
           "img": "sdljndgojdnf.png",
