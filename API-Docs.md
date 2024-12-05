@@ -28,6 +28,21 @@
       }
       ```
 
+
+  * Successful Response when there is no logged in user
+    * Status Code: 200
+    * Headers:
+      * Content-Type: application/json
+    * Body:
+
+
+    ```json
+    {
+      "user": null
+    }
+    ```
+
+
 ### get drinks from category
 ### get drinks from a brand
 ### get specific drink 
