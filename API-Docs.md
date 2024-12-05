@@ -5,11 +5,11 @@
   * Require Authentication: false
   * Request
     * Method: GET
-    * Route path: /api/session
+    * Route path: /api/home
     * Body: none
 
 
-  * Successful Response when there is a logged in user
+  * Successful Response
     * Status Code: 200
     * Headers:
       * Content-Type: application/json
@@ -18,29 +18,16 @@
 
       ```json
       {
-        "user": {
+        "drink": {
           "id": 1,
-          "firstName": "John",
-          "lastName": "Smith",
-          "email": "john.smith@gmail.com",
-          "username": "JohnSmith"
+          "drink_name": "modelo",
+          "img": "sdljndgojdnf.png",
+          "alc": "john.smith@gmail.com",
+          "oz": "JohnSmith",
+          "rating" : 4.2
         }
       }
       ```
-
-
-  * Successful Response when there is no logged in user
-    * Status Code: 200
-    * Headers:
-      * Content-Type: application/json
-    * Body:
-
-
-    ```json
-    {
-      "user": null
-    }
-    ```
 
 
 ### get drinks from category
