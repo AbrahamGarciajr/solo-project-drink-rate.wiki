@@ -308,7 +308,7 @@
       * Content-Type: application/json
     * Body:
 
- ```json
+      ```json
        {
         "drink": {
           "id": 1,
