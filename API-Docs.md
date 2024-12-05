@@ -23,8 +23,8 @@
           "id": 1,
           "drink_name": "modelo",
           "img": "sdljndgojdnf.png",
-          "alc": "john.smith@gmail.com",
-          "oz": "JohnSmith",
+          "alc": 4,
+          "oz": 12,
           "rating" : 4.2
         }]
       }
@@ -54,8 +54,8 @@
           "id": 1,
           "drink_name": "modelo",
           "img": "sdljndgojdnf.png",
-          "alc": "john.smith@gmail.com",
-          "oz": "JohnSmith",
+          "alc": 4,
+          "oz": 12,
           "rating" : 4.2
         }]
       }
@@ -86,8 +86,8 @@
           "id": 1,
           "drink_name": "modelo",
           "img": "sdljndgojdnf.png",
-          "alc": "john.smith@gmail.com",
-          "oz": "JohnSmith",
+          "alc": 4,
+          "oz": 12,
           "rating" : 4.2
         }]
       }
@@ -120,8 +120,8 @@
           "category_id": 2,
           "drink_name": "modelo",
           "img": "sdljndgojdnf.png",
-          "alc": "john.smith@gmail.com",
-          "oz": "JohnSmith",
+          "alc": 4,
+          "oz": 12,
           "rating" : 4.2,
           "cal": 120,
           "carbohydrates": 8.2,
@@ -135,12 +135,167 @@
       ```
 
 ### post a drink 
+* When the logged in user creates a new drink `/create-drink` they will be given a webpage with information to plug in about the drink
+  * Require Authentication: true
+  * Request
+    * Method: POST
+    * Route path: /api/create-drink
+    * Body: 
+
+   ```json
+       {
+        "drink": {
+          "id": 1,
+          "user_id": 1,
+          "brand_id": 2,
+          "category_id": 2,
+          "drink_name": "modelo",
+          "img": "sdljndgojdnf.png",
+          "alc": 8,
+          "oz": 12,
+          "rating" : 4.2,
+          "cal": 120,
+          "carbohydrates": 8.2,
+          "sodium": 130,
+          "potassium": 20,
+          "desc": "the description can be left blank or the user creating the post can make the desc. but there will be an option for someone who worked 
+           for the brand of the drink to provide a description of how it tastes"
+
+        }
+      }
+      ```
+
+ * the drink and category id will be a dropdown menu where they select the category it belongs to and the brand that makes it 
+
+
+  * Successful Response
+    * Status Code: 200
+    * Headers:
+      * Content-Type: application/json
+    * Body:
+
+
+      ```json
+       {
+        "drink": {
+          "id": 1,
+          "user_id": 1,
+          "brand_id": 2,
+          "category_id": 2,
+          "drink_name": "modelo",
+          "img": "sdljndgojdnf.png",
+          "alc": 8,
+          "oz": 12,
+          "rating" : 4.2,
+          "cal": 120,
+          "carbohydrates": 8.2,
+          "sodium": 130,
+          "potassium": 20,
+          "desc": "the description can be left blank or the user creating the post can make the desc. but there will be an option for someone who worked 
+           for the brand of the drink to provide a description of how it tastes"
+
+        }
+      }
+      ```
+
+  * the submitted form should redirect the user to their new post 
+
+
 ### edit a posted drink 
+* When the logged in user looks at their drink post `/:drinkId` the drinks info will show along with a button to edit the drink
+  * Require Authentication: true
+  * Request
+    * Method: PUT
+    * Route path: /api/:drinkId
+    * Body: 
+
+   ```json
+       {
+        "drink": {
+          "id": 1,
+          "user_id": 1,
+          "brand_id": 2,
+          "category_id": 2,
+          "drink_name": "modelo",
+          "img": "sdljndgojdnf.png",
+          "alc": 8,
+          "oz": 12,
+          "rating" : 4.2,
+          "cal": 120,
+          "carbohydrates": 8.2,
+          "sodium": 130,
+          "potassium": 20,
+          "desc": "the description can be left blank or the user creating the post can make the desc. but there will be an option for someone who worked 
+           for the brand of the drink to provide a description of how it tastes"
+
+        }
+      }
+      ```
+
+ * the drink and category id will be a dropdown menu where they select the category it belongs to and the brand that makes it 
+
+
+  * Successful Response
+    * Status Code: 200
+    * Headers:
+      * Content-Type: application/json
+    * Body:
+
+
+      ```json
+       {
+        "drink": {
+          "id": 1,
+          "user_id": 1,
+          "brand_id": 2,
+          "category_id": 2,
+          "drink_name": "modelo",
+          "img": "sdljndgojdnf.png",
+          "alc": 8,
+          "oz": 12,
+          "rating" : 4.2,
+          "cal": 120,
+          "carbohydrates": 8.2,
+          "sodium": 130,
+          "potassium": 20,
+          "desc": "the description can be left blank or the user creating the post can make the desc. but there will be an option for someone who worked 
+           for the brand of the drink to provide a description of how it tastes"
+
+        }
+      }
+      ```
+
+  * the submitted form should redirect/refresh the page with the new info
+
 ### delete a posted drink 
+* When the logged in user creates a new drink `/create-drink` they will be given a webpage with information to plug in about the drink
+  * Require Authentication: true
+  * Request
+    * Method: DELETE
+    * Route path: /api/:drinkId
+    * Body: none
+
+
+
+  * Successful Response
+    * Status Code: 200
+    * Headers:
+      * Content-Type: application/json
+    * Body:
+
+
+      ```json
+       {
+        message: "drink was deleted"
+      }
+      ```
+
+  * the deleted drink should redirect you to the home page
 
 ## Reviews
 
 ### get the reviews and ratings
+
 ### post a review and rating for any specific drink
 ### edit your review and rating 
 ### delete your review and rating
