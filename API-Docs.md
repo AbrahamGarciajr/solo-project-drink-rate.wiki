@@ -268,7 +268,7 @@
   * the submitted form should redirect/refresh the page with the new info
 
 ### delete a posted drink 
-* When the logged in user creates a new drink `/create-drink` they will be given a webpage with information to plug in about the drink
+* When the logged in user creates a new drink `/:drinkId` they will be allowed to delete that drink selection 
   * Require Authentication: true
   * Request
     * Method: DELETE
@@ -295,7 +295,176 @@
 ## Reviews
 
 ### get the reviews and ratings
+* When a user looks at a drink post `/:drinkId` the drinks info will show along with the reviews that are associated with that drink 
+  * Require Authentication: false 
+  * Request
+    * Method: GET
+    * Route path: /api/:drinkId
+    * Body: none 
+
+  * Successful Response
+    * Status Code: 200
+    * Headers:
+      * Content-Type: application/json
+    * Body:
+
+ ```json
+       {
+        "drink": {
+          "id": 1,
+          "user_id": 1,
+          "brand_id": 2,
+          "category_id": 2,
+          "drink_name": "modelo",
+          "img": "sdljndgojdnf.png",
+          "alc": 8,
+          "oz": 12,
+          "rating" : 4.2,
+          "cal": 120,
+          "carbohydrates": 8.2,
+          "sodium": 130,
+          "potassium": 20,
+          "desc": "the description can be left blank or the user creating the post can make the desc. but there will be an option for someone who worked 
+           for the brand of the drink to provide a description of how it tastes",
+           "reviews": [
+              "reviewId": {
+              "id": 1,
+              "rating" : 4,
+              "review" : "a sample review for this drink"
+            }]
+        }
+      }
+      ```
+
+  * there will be more data returning in the reviews but the data showing is what will be used 
 
 ### post a review and rating for any specific drink
+* When a user looks at a drink post `/:drinkId` the drinks info will show along with a button that opens a modal to update your review 
+  * Require Authentication: true
+  * Request
+    * Method: PUT
+    * Route path: /api/reviews
+    * Body: 
+
+       ```json
+           "review": 
+              {
+              "id": 1,
+              "beverage_post_id": 1,
+              "user_id": 1
+              "rating" : 4,
+              "review" : "a sample review for this drink. from the new review"
+            }
+      ```
+
+  * Successful Response
+    * Status Code: 200
+    * Headers:
+      * Content-Type: application/json
+    * Body:
+
+ ```json
+       {
+        "drink": {
+          "id": 1,
+          "user_id": 1,
+          "brand_id": 2,
+          "category_id": 2,
+          "drink_name": "modelo",
+          "img": "sdljndgojdnf.png",
+          "alc": 8,
+          "oz": 12,
+          "rating" : 4.2,
+          "cal": 120,
+          "carbohydrates": 8.2,
+          "sodium": 130,
+          "potassium": 20,
+          "desc": "the description can be left blank or the user creating the post can make the desc. but there will be an option for someone who worked 
+           for the brand of the drink to provide a description of how it tastes",
+           "reviews": [
+              "reviewId": {
+              "id": 1,
+              "rating" : 4,
+              "review" : "a sample review for this drink. from the new review"
+            }]
+        }
+      }
+      ```
+
+  * after pressing submit on the review modal it will refresh the page showing the review and the updated overall rating 
+
+
 ### edit your review and rating 
+* When a user looks at a drink post `/:drinkId` the drinks info will show along with a button that opens a modal to create a review for the post 
+  * Require Authentication: true
+  * Request
+    * Method: PUT
+    * Route path: /api/reviews
+    * Body: 
+
+       ```json
+           "review": 
+              {
+              "id": 1,
+              "rating" : 4,
+              "review" : "a sample review for this drink. from the updated review"
+            }
+      ```
+
+  * Successful Response
+    * Status Code: 200
+    * Headers:
+      * Content-Type: application/json
+    * Body:
+
+ ```json
+       {
+        "drink": {
+          "id": 1,
+          "user_id": 1,
+          "brand_id": 2,
+          "category_id": 2,
+          "drink_name": "modelo",
+          "img": "sdljndgojdnf.png",
+          "alc": 8,
+          "oz": 12,
+          "rating" : 4.2,
+          "cal": 120,
+          "carbohydrates": 8.2,
+          "sodium": 130,
+          "potassium": 20,
+          "desc": "the description can be left blank or the user creating the post can make the desc. but there will be an option for someone who worked 
+           for the brand of the drink to provide a description of how it tastes",
+           "reviews": [
+              "reviewId": {
+              "id": 1,
+              "rating" : 4,
+              "review" : "a sample review for this drink. from the updated review"
+            }]
+        }
+      }
+      ```
+
+  * after pressing submit on the update review modal it will refresh the page showing the review and the updated overall rating 
+
+
 ### delete your review and rating
+* When a user looks at a drink post `/:drinkId` the drinks info will show along with a button that allows you to delete your review
+  * Require Authentication: true
+  * Request
+    * Method: DELETE
+    * Route path: /api/reviews
+    * Body: none 
+
+  * Successful Response
+    * Status Code: 200
+    * Headers:
+      * Content-Type: application/json
+    * Body:
+
+ ```json
+       {"message": "Review deleted"}
+      ```
+
+  * after pressing delete button on the review it will update the drinks rating and reviews removing the review the user made
+
