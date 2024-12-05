@@ -117,7 +117,7 @@
           "id": 1,
           "user_id": 1,
           "brand_id": 2,
-          "category_id": 2
+          "category_id": 2,
           "drink_name": "modelo",
           "img": "sdljndgojdnf.png",
           "alc": "john.smith@gmail.com",
