@@ -18,6 +18,36 @@
 
       ```json
       {
+        "drinks": [{
+          "id": 1,
+          "drink_name": "modelo",
+          "img": "sdljndgojdnf.png",
+          "alc": "john.smith@gmail.com",
+          "oz": "JohnSmith",
+          "rating" : 4.2
+        }]
+      }
+      ```
+
+
+### get drinks from category
+* The when clicking a category the new page `/:categoryId` should 
+  * Require Authentication: false
+  * Request
+    * Method: GET
+    * Route path: /api/home
+    * Body: none
+
+
+  * Successful Response
+    * Status Code: 200
+    * Headers:
+      * Content-Type: application/json
+    * Body:
+
+
+      ```json
+      {
         "drink": {
           "id": 1,
           "drink_name": "modelo",
@@ -30,7 +60,7 @@
       ```
 
 
-### get drinks from category
+
 ### get drinks from a brand
 ### get specific drink 
 ### post a drink 
